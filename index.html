@@ -74,29 +74,50 @@ html[data-theme="dark"] .ic-moon{display:none}
 html[data-theme="light"] .ic-sun{display:none}
 .burger{display:none}
 .burger:hover{transform:none}
-.burger .ic-close{display:none}
+/* أيقونة القائمة: ثلاثة خطوط تتشكّل إلى X بحركة ناعمة، بلا تبديل فجائي
+   وبلا أي خلفية — يتغيّر لون الخطوط فقط إلى الأزرق السماوي عند الفتح */
+.burger .bl{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .22s ease;
+  transform-box:fill-box;transform-origin:center}
+.burger{transition:color .3s ease}
+.burger[aria-expanded="true"]{color:var(--accent)}
+.burger[aria-expanded="true"] .bl-t{transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] .bl-m{opacity:0;transform:scaleX(.25)}
+.burger[aria-expanded="true"] .bl-b{transform:translateY(-5px) rotate(-45deg)}
 body.menu-open{overflow:hidden}
 body.menu-open header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
-body.menu-open .burger{border-color:var(--accent)}
-body.menu-open .burger .ic-burger{display:none}
-body.menu-open .burger .ic-close{display:block}
 /* القائمة معتمة تماماً في كل لحظة: لا شفافية ولا حركة على الحاوية نفسها،
    الحركة على الروابط فقط حتى لا يظهر أي محتوى من الصفحة تحتها أبداً */
 .menu{position:fixed;inset:0;z-index:59;background:var(--bg);opacity:1;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
   padding:110px clamp(20px,6vw,48px) max(40px,max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:none;flex-direction:column;gap:.2rem}
-.menu.open{display:flex}
-.menu a{font-family:var(--head);font-weight:700;font-size:clamp(2rem,9vw,2.8rem);line-height:1.35;display:flex;align-items:baseline;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)}
+.menu.open,.menu.closing{display:flex}
+.menu a{font-family:var(--head);font-weight:700;font-size:clamp(2rem,9vw,2.8rem);line-height:1.35;display:flex;align-items:baseline;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line);
+  transition:color .25s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+/* هوفر/لمس لطيف على الروابط: لون سماوي وإزاحة خفيفة جداً، دون أي صندوق ملوّن */
+.menu a:hover,.menu a:active{color:var(--accent);transform:translateX(-4px)}
 .menu a .mono{color:var(--accent)}
 .menu .mfoot{margin-top:auto;color:var(--ink3);font-size:.85rem}
-.menu.open a,.menu.open .mfoot{animation:menuLink .38s cubic-bezier(.4,0,.2,1) both}
-.menu.open a:nth-child(2){animation-delay:.04s}
-.menu.open a:nth-child(3){animation-delay:.08s}
-.menu.open a:nth-child(4){animation-delay:.12s}
-.menu.open a:nth-child(5){animation-delay:.16s}
-.menu.open a:nth-child(6){animation-delay:.2s}
-.menu.open .mfoot{animation-delay:.24s}
-@keyframes menuLink{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* الفتح: ظهور متدرّج ناعم للروابط (تلاشٍ + انزلاق خفيف لأعلى) فوق خلفية
+   معتمة من أول إطار. backwards فقط حتى يعمل هوفر الإزاحة بعد انتهاء الحركة */
+.menu.open:not(.closing) a,.menu.open:not(.closing) .mfoot{animation:menuLink .5s cubic-bezier(.22,1,.36,1) backwards}
+.menu.open:not(.closing) a:nth-child(1){animation-delay:.03s}
+.menu.open:not(.closing) a:nth-child(2){animation-delay:.08s}
+.menu.open:not(.closing) a:nth-child(3){animation-delay:.13s}
+.menu.open:not(.closing) a:nth-child(4){animation-delay:.18s}
+.menu.open:not(.closing) a:nth-child(5){animation-delay:.23s}
+.menu.open:not(.closing) a:nth-child(6){animation-delay:.28s}
+.menu.open:not(.closing) .mfoot{animation-delay:.34s}
+@keyframes menuLink{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* الإغلاق: اختفاء أسرع وأهدأ بترتيب عكسي، والحاوية معتمة حتى آخر إطار
+   ثم تُخفى دفعة واحدة من الجافاسكربت — لا شفافية تكشف الصفحة أبداً */
+.menu.closing a,.menu.closing .mfoot{animation:menuLinkOut .22s cubic-bezier(.4,0,1,1) both}
+.menu.closing a:nth-child(1){animation-delay:.05s}
+.menu.closing a:nth-child(2){animation-delay:.04s}
+.menu.closing a:nth-child(3){animation-delay:.03s}
+.menu.closing a:nth-child(4){animation-delay:.02s}
+.menu.closing a:nth-child(5){animation-delay:.01s}
+.menu.closing a:nth-child(6),.menu.closing .mfoot{animation-delay:0s}
+@keyframes menuLinkOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}
 
 /* ---------- views / reveal (no blur) ---------- */
 .view{display:none}
@@ -485,7 +506,18 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
     -webkit-backdrop-filter:blur(8px) saturate(1.1);backdrop-filter:blur(8px) saturate(1.1);
     box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--line) 80%,transparent)}
   /* القائمة مفتوحة: الهيدر معتم كلياً كما كان، بلا زجاج ولا شفافية ولا حد */
-  body.menu-open header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  body.menu-open header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+    transition:none} /* معتم من أول إطار فتح: لا انتقال لوني يكشف الصفحة خلفه */
+  /* لا مربع ملوّن بشع عند اللمس أبداً: إلغاء tap-highlight الافتراضي على
+     الهاتف كله، ومنع تحديد نص الهيدر والقائمة باللمس الطويل */
+  *{-webkit-tap-highlight-color:transparent}
+  header,.menu{-webkit-user-select:none;user-select:none}
+  /* لمس لطيف بلا صناديق: لون سماوي وانكماش خفيف جداً للأيقونة */
+  .icon-btn svg{transition:transform .2s ease}
+  .icon-btn:active{color:var(--accent)}
+  .icon-btn:active svg{transform:scale(.9)}
+  .wordmark{transition:color .25s ease}
+  .wordmark:active{color:var(--accent)}
   .wordmark .en{display:none}
   .wordmark .ar{font-size:1.5rem}
   /* تفصيلة هندسية صغيرة بجانب الشعار، لا تنافسه */
@@ -607,8 +639,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
         <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
       <button class="icon-btn burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu">
-        <svg class="ic ic-burger" aria-hidden="true"><use href="#i-menu"/></svg>
-        <svg class="ic ic-close" aria-hidden="true"><use href="#i-close"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path class="bl bl-t" d="M20 7L4 7"/><path class="bl bl-m" d="M20 12L4 12"/><path class="bl bl-b" d="M20 17L4 17"/></g></svg>
       </button>
     </div>
   </div>
@@ -1166,14 +1197,35 @@ document.getElementById('themeBtn').addEventListener('click',function(){
   r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
 });
 var menu=document.getElementById('menu'),burger=document.getElementById('burger');
+var menuOpen=false,menuTimer=null;
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function finishCloseMenu(){
+  menuTimer=null;
+  menu.classList.remove('open','closing');
+  document.body.classList.remove('menu-open');
+}
 function setMenu(open){
-  menu.classList.toggle('open',open);
-  document.body.classList.toggle('menu-open',open);
+  if(open===menuOpen)return;
+  menuOpen=open;
   burger.setAttribute('aria-expanded',open?'true':'false');
   burger.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+  if(menuTimer){clearTimeout(menuTimer);menuTimer=null;}
+  if(open){
+    /* الخلفية المعتمة تظهر كاملة من أول إطار، والحركة على الروابط فقط */
+    menu.classList.remove('closing');
+    menu.classList.add('open');
+    document.body.classList.add('menu-open');
+  }else if(reducedMotion.matches){
+    finishCloseMenu();
+  }else{
+    /* الإغلاق: الروابط تختفي بهدوء فوق خلفية معتمة وقفل تمرير باقٍ،
+       ثم تُرفع القائمة دفعة واحدة بعد انتهاء الحركة */
+    menu.classList.add('closing');
+    menuTimer=setTimeout(finishCloseMenu,300);
+  }
 }
 function closeMenu(){setMenu(false);}
-burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+burger.addEventListener('click',function(){setMenu(!menuOpen);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 document.getElementById('topBtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
