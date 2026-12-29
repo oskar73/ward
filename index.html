@@ -46,9 +46,6 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 .wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(20px,4.5vw,72px)}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .accent{color:var(--accent)}
-.edit-tag{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;
-  color:var(--accent);border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;padding:.16rem .65rem;white-space:nowrap;
-  background:color-mix(in srgb,var(--bg) 72%,transparent)}
 #progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--accent);z-index:80}
 
 /* ---------- header (solid — no blur) ---------- */
@@ -310,9 +307,7 @@ section.band + section.blk{padding-top:clamp(76px,9vw,136px)}
 .monogram .cap{position:absolute;bottom:1rem;inset-inline-start:1.2rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--ink3);text-transform:uppercase}
 .spec-list{border-top:1px solid var(--line)}
 .spec{display:flex;align-items:center;gap:1.1rem;padding:1.2rem .4rem;border-bottom:1px solid var(--line);transition:background .3s,padding .3s var(--ease)}
-.spec:hover{background:var(--bg);padding-inline-start:1rem}
 .spec .glyph{width:46px;height:46px;flex:none;border:1px solid var(--line2);border-radius:14px;display:grid;place-items:center;transition:.3s}
-.spec:hover .glyph{border-color:var(--accent);transform:rotate(-6deg) scale(1.06)}
 .spec .glyph{color:var(--accent)}
 .spec .n{font-family:var(--mono);font-size:.72rem;color:var(--accent)}
 .spec .t{font-family:var(--head);font-weight:700;font-size:1.12rem;line-height:1.45}
@@ -320,10 +315,8 @@ section.band + section.blk{padding-top:clamp(76px,9vw,136px)}
 .spec .en{margin-inline-start:auto;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase;text-align:end}
 .interests{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
 .interests span{border:1px solid var(--line2);border-radius:99px;padding:.45rem 1.15rem;font-size:.92rem;color:var(--ink2);transition:.25s}
-.interests span:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent);transform:translateY(-2px)}
 .principles{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:3.6rem}
 .principle{border:1px solid var(--line);border-radius:24px;padding:2rem;background:var(--bg);transition:border-color .3s,transform .45s var(--ease)}
-.principle:hover{border-color:var(--accent);transform:translateY(-5px)}
 .principle .n{font-family:var(--mono);color:var(--accent);font-size:.75rem;letter-spacing:.15em}
 .principle h3{font-family:var(--head);font-weight:700;font-size:1.35rem;margin:.7rem 0 .5rem;line-height:1.45}
 .principle p{color:var(--ink2);font-size:.97rem}
@@ -338,30 +331,24 @@ section.band + section.blk{padding-top:clamp(76px,9vw,136px)}
 .arow{display:grid;grid-template-columns:88px 1fr auto;gap:2rem;align-items:center;padding:2rem .6rem;border-top:1px solid var(--line);
   --cat:var(--accent);transition:background .3s;position:relative}
 .arow:last-child{border-bottom:1px solid var(--line)}
-.arow:hover{background:var(--bg2)}
 .arow .idx{font-family:var(--head);font-weight:900;font-size:2.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.3px var(--line2);transition:.3s}
-.arow:hover .idx{-webkit-text-stroke-color:var(--cat)}
 .arow .cat{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--cat);text-transform:uppercase;
   display:inline-flex;align-items:center;gap:.5rem}
 .arow .cat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cat)}
 .arow h3{font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.85rem);line-height:1.5;color:var(--ink2);transition:.35s var(--ease)}
-.arow:hover h3{color:var(--ink);transform:translateX(-8px)}
 .arow .meta{text-align:end;color:var(--ink3);font-size:.87rem;line-height:1.8}
 .arow.feat{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:2.6rem;margin-bottom:1.4rem;overflow:hidden}
 .arow.feat::before{content:"”";position:absolute;top:-.35em;inset-inline-end:.15em;font-family:var(--head);font-weight:900;
   font-size:11rem;line-height:1;color:var(--accent);opacity:.16;pointer-events:none}
 .arow.feat h3{font-size:clamp(1.7rem,3.6vw,2.7rem);color:var(--ink);max-width:22ch}
 .arow.feat .excerpt{color:var(--ink2);margin-top:.8rem;max-width:52ch}
-.arow.feat:hover h3{transform:none}
 
 /* ---------- projects (roadmap cards) ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .pcard{border:1px solid var(--line);border-radius:24px;padding:4.9rem 2.1rem 2.1rem;background:var(--bg2);display:flex;flex-direction:column;gap:1rem;
   position:relative;overflow:hidden;transition:border-color .3s,transform .45s var(--ease)}
-.pcard:hover{border-color:var(--accent);transform:translateY(-5px)}
 .pcard .pct-big{position:absolute;top:.4rem;inset-inline-end:1.1rem;font-family:var(--head);font-weight:900;font-size:3.4rem;
   line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--line2);direction:ltr;transition:.3s}
-.pcard:hover .pct-big{-webkit-text-stroke-color:var(--accent)}
 .pcard .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;position:relative;z-index:1}
 .stage{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;border:1px solid var(--line2);border-radius:99px;padding:.25rem .85rem;color:var(--ink2);background:var(--bg)}
 .stage::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none}
@@ -395,6 +382,8 @@ section.band + section.blk{padding-top:clamp(76px,9vw,136px)}
 .lrow .handle{color:var(--ink3);font-family:var(--mono);font-size:.82rem;direction:ltr}
 .lrow .go{margin-inline-start:auto;width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:.35s var(--ease);flex:none}
 .lrow:hover .go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:rotate(-45deg)}
+.lrow-static:hover{background:transparent;padding-inline:.6rem}
+.lrow-static:hover .glyph{background:transparent;color:inherit;border-color:var(--line2);transform:none}
 footer{margin-top:clamp(84px,10vw,144px);border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle,var(--line) 1.2px,transparent 1.3px);background-size:28px 28px;opacity:.45;
@@ -419,10 +408,8 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
 .page-head .lead{color:var(--ink2);max-width:58ch;margin-top:1.2rem;font-size:1.06rem;position:relative}
 .detail-visual{margin-top:3rem;border-radius:26px;overflow:hidden;border:1px solid var(--line);position:relative;min-height:clamp(340px,54vw,620px);background:var(--slot)}
 .detail-visual svg{position:absolute;inset:0;width:100%;height:100%}
-.detail-visual .edit-tag{position:absolute;bottom:1.2rem;inset-inline-start:1.2rem}
-.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:2rem}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:2rem}
 .meta-cell{padding:1.6rem;border-inline-start:1px solid var(--line);background:var(--bg2);border-top:3px solid var(--line2);transition:border-color .3s}
-.meta-cell:hover{border-top-color:var(--accent)}
 .meta-cell:first-child{border-inline-start:none}
 .meta-cell .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 .meta-cell .v{font-family:var(--head);font-weight:600;font-size:1.06rem;margin-top:.45rem;color:var(--ink2)}
@@ -431,12 +418,10 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
 .detail-cols h3 .n{font-family:var(--mono);font-size:.7rem;color:var(--accent-ink);background:var(--accent);border-radius:99px;padding:.18rem .6rem}
 .detail-cols p{color:var(--ink2)}
 .gallery{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:3.6rem}
-.gslot{border-radius:22px;border:1.5px dashed var(--line2);background:var(--slot);min-height:380px;position:relative;overflow:hidden;display:grid;place-items:center;transition:border-color .3s}
-.gslot:hover{border-color:var(--accent)}
+.gslot{border-radius:22px;border:1px solid var(--line);background:var(--slot);min-height:380px;position:relative;overflow:hidden;display:grid;place-items:center;transition:border-color .3s}
 .gslot.tall{min-height:480px}
 .gslot .inner{text-align:center;color:var(--ink3);padding:2rem}
 .gslot .inner .ic{margin:0 auto .9rem;color:var(--accent);transition:transform .4s var(--ease)}
-.gslot:hover .inner .ic{transform:scale(1.12)}
 .next-proj{margin-top:4.6rem;border:1px solid var(--line);border-radius:26px;padding:2.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;transition:border-color .3s,background .3s}
 .next-proj:hover{border-color:var(--accent);background:var(--bg2)}
 .next-proj .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase}
@@ -544,19 +529,19 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   .arow{grid-template-columns:1fr;gap:.7rem;padding:1.6rem .2rem}
   .arow .idx{display:none}
   .arow .meta{text-align:start}
-  .arow:hover h3{transform:none}
   .arow.feat{padding:1.9rem 1.5rem}
   .meta-grid{grid-template-columns:1fr 1fr}
   .meta-cell{border-top:1px solid var(--line)}
   .meta-cell:nth-child(-n+2){border-top:3px solid var(--line2)}
   .meta-cell:nth-child(odd){border-inline-start:none}
+  .meta-cell:last-child{grid-column:span 2}
   .detail-cols{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr}
   .gslot,.gslot.tall{min-height:270px}
   .lrow{flex-wrap:wrap;row-gap:.55rem;padding:1.3rem .2rem}
+  .lrow-static:hover{padding-inline:.2rem}
   .lrow .plat{min-width:0;font-size:1.12rem}
   .lrow .handle{order:3;flex-basis:100%;padding-inline-start:62px}
-  .lrow .edit-tag{order:4}
   .page-head{padding-top:112px}
   .spec .en{display:none}
   /* قائمة الهاتف المنبثقة فقط: معتمة كلياً، روابط رأسية بمحاذاة يمين واضحة وتباعد أضيق */
@@ -599,7 +584,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
 </head>
 <body>
 <!-- Solar Icons (Linear) by 480 Design — CC BY 4.0; platform logos are the official brand marks -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path d="M12 2V3"/><path d="M12 21V22"/><path d="M22 12L21 12"/><path d="M3 12L2 12"/><path d="M19.0703 4.9292L18.6775 5.32204"/><path d="M5.32227 18.6782L4.92943 19.0711"/><path d="M19.0703 19.0708L18.6775 18.678"/><path d="M5.32227 5.32178L4.92943 4.92894"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 7L4 7"/><path d="M20 12L4 12"/><path d="M20 17L4 17"/></g></symbol><symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0068 5L5.00684 19"/><path d="M19 19L5 5"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 12H4M10 18L4 12L10 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20L12 4M6 10L12 4L18 10"/></symbol><symbol id="i-gallery-add" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2"/><path d="M2 12.4999L3.75159 10.9673C4.66286 10.1699 6.03628 10.2156 6.89249 11.0719L11.1822 15.3616C11.8694 16.0488 12.9512 16.1425 13.7464 15.5837L14.0446 15.3741C15.1888 14.57 16.7369 14.6631 17.7765 15.5987L21 18.4999"/><path d="M15 5.5H18.5M18.5 5.5H22M18.5 5.5V9M18.5 5.5V2"/></g></symbol><symbol id="i-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></symbol><symbol id="i-devices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.00879 8C6.04466 5.52043 6.22859 4.11466 7.17167 3.17157C8.34324 2 10.2289 2 14.0001 2C17.7713 2 19.657 2 20.8285 3.17157C22.0001 4.34315 22.0001 6.22876 22.0001 10V14C22.0001 17.7712 22.0001 19.6569 20.8285 20.8284C19.657 22 17.7713 22 14.0001 22H12"/><path d="M5.5 22C4.09554 22 3.39331 22 2.88886 21.6629C2.67048 21.517 2.48298 21.3295 2.33706 21.1111C2 20.6067 2 19.9045 2 18.5V14.5C2 13.0955 2 12.3933 2.33706 11.8889C2.48298 11.6705 2.67048 11.483 2.88886 11.3371C3.39331 11 4.09554 11 5.5 11C6.90446 11 7.60669 11 8.11114 11.3371C8.32952 11.483 8.51702 11.6705 8.66294 11.8889C9 12.3933 9 13.0955 9 14.5V18.5C9 19.9045 9 20.6067 8.66294 21.1111C8.51702 21.3295 8.32952 21.517 8.11114 21.6629C7.60669 22 6.90446 22 5.5 22Z"/><path d="M17 19H12"/></g></symbol><symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 10.5V12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2H13.5"/><path d="M16.652 3.45506L17.3009 2.80624C18.3759 1.73125 20.1188 1.73125 21.1938 2.80624C22.2687 3.88124 22.2687 5.62415 21.1938 6.69914L20.5449 7.34795M16.652 3.45506C16.652 3.45506 16.7331 4.83379 17.9497 6.05032C19.1662 7.26685 20.5449 7.34795 20.5449 7.34795M16.652 3.45506L10.6872 9.41993C10.2832 9.82394 10.0812 10.0259 9.90743 10.2487C9.70249 10.5114 9.52679 10.7957 9.38344 11.0965C9.26191 11.3515 9.17157 11.6225 8.99089 12.1646L8.41242 13.9M8.41242 13.9L8.03811 15.0229C7.9492 15.2897 8.01862 15.5837 8.21744 15.7826C8.41626 15.9814 8.71035 16.0508 8.97709 15.9619L10.1 15.5876L11.8354 15.0091C12.3775 14.8284 12.6485 14.7381 12.9035 14.6166C13.2043 14.4732 13.4886 14.2975 13.7513 14.0926C13.9741 13.9188 14.1761 13.7168 14.5801 13.3128L20.5449 7.34795M10.1 15.5876L8.41242 13.9"/></g></symbol><symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M16.2127 10.8085L19.0212 9.68508C21.0071 8.89073 22 8.49355 22 8C22 7.50645 21.0071 7.10927 19.0212 6.31492L16.2127 5.19153C14.2268 4.39718 13.2339 4 12 4C10.7661 4 9.77318 4.39718 7.7873 5.19153L4.97883 6.31492C2.99294 7.10927 2 7.50645 2 8C2 8.49355 2.99294 8.89073 4.97883 9.68508L7.7873 10.8085C9.77318 11.6028 10.7661 12 12 12C13.2339 12 14.2268 11.6028 16.2127 10.8085Z"/><path d="M5.76613 10L4.97883 10.3149C2.99294 11.1093 2 11.5065 2 12C2 12.4935 2.99294 12.8907 4.97883 13.6851L7.7873 14.8085C9.77318 15.6028 10.7661 16 12 16C13.2339 16 14.2268 15.6028 16.2127 14.8085L19.0212 13.6851C21.0071 12.8907 22 12.4935 22 12C22 11.5065 21.0071 11.1093 19.0212 10.3149L18.2339 10"/><path d="M5.76613 14L4.97883 14.3149C2.99294 15.1093 2 15.5065 2 16C2 16.4935 2.99294 16.8907 4.97883 17.6851L7.7873 18.8085C9.77318 19.6028 10.7661 20 12 20C13.2339 20 14.2268 19.6028 16.2127 18.8085L19.0212 17.6851C21.0071 16.8907 22 16.4935 22 16C22 15.5065 21.0071 15.1093 19.0212 14.3149L18.2339 14"/></g></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.74956 11.7075C5.67492 11.8931 5.63759 12.0767 5.63759 12.2692C5.63759 13.0713 6.285 13.7168 7.5798 15.0077L8.95316 16.3769C10.248 17.6679 10.8954 18.3133 11.6999 18.3133C11.8776 18.3133 12.0477 18.2818 12.2188 18.2188C12.822 17.9966 13.4378 17.3826 14.4466 16.3769L20.2934 10.5476C21.1355 9.70811 21.5565 9.28836 21.7782 8.75458C22 8.2208 22 7.62718 22 6.43993V5.87277C22 4.04713 22 3.13431 21.4311 2.56715C20.8623 2 19.9467 2 18.1156 2H17.5467C16.3559 2 15.7605 2 15.2251 2.2211C14.6897 2.4422 14.2687 2.86195 13.4267 3.70146L7.57981 9.53078C6.59589 10.5117 5.9858 11.12 5.74956 11.7075ZM12.2188 18.2188L12.5 18.5L13.0229 18.9584C13.4463 19.3806 13.658 19.5917 13.8408 19.8249C14.0032 20.0321 14.1483 20.2521 14.2748 20.4828C14.4173 20.7425 14.5279 21.0199 14.749 21.5747C14.9291 22.0263 15.5272 22.1457 15.8746 21.7993L15.9586 21.7155C17.0789 20.5987 18.4237 19.2578 18.6939 18.6106C18.9321 18.0399 19.0114 17.4234 18.923 16.8287C18.8227 16.1545 18.4153 15.5253 17.6005 14.2668L17.1943 13.6395M5.74956 11.7075L5.57332 11.5312L4.61259 10.5734C4.56554 10.5265 4.54201 10.503 4.51839 10.4801C4.07636 10.0512 3.55641 9.7102 2.98636 9.47534C2.95589 9.46279 2.92498 9.45054 2.86314 9.42603L2.48449 9.276C1.97153 9.07274 1.83482 8.41238 2.22514 8.02324C3.34539 6.90638 4.69028 5.56554 5.33941 5.29621C5.91185 5.05869 6.53023 4.97966 7.12664 5.0678C7.80295 5.16775 8.43405 5.57394 9.69627 6.38632L10.3255 6.79129M8.26648 15.6923L10.3265 13.6385M17.1933 9.53078C16.4348 10.287 15.205 10.287 14.4466 9.53078C13.6881 8.77457 13.6881 7.54852 14.4466 6.79231C15.205 6.03611 16.4348 6.03611 17.1933 6.79231C17.9517 7.54852 17.9517 8.77457 17.1933 9.53078Z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"/><path d="M15 18H9"/></g></symbol><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M22 12C22 17.5228 17.5228 22 12 22C10.4003 22 8.88837 21.6244 7.54753 20.9565C7.19121 20.7791 6.78393 20.72 6.39939 20.8229L4.17335 21.4185C3.20701 21.677 2.32295 20.793 2.58151 19.8267L3.17712 17.6006C3.28001 17.2161 3.22094 16.8088 3.04346 16.4525C2.37562 15.1116 2 13.5997 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z"/></g></symbol><symbol id="i-behance" viewBox="0 0 24 24"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol><symbol id="i-dribbble" viewBox="0 0 24 24"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path d="M12 2V3"/><path d="M12 21V22"/><path d="M22 12L21 12"/><path d="M3 12L2 12"/><path d="M19.0703 4.9292L18.6775 5.32204"/><path d="M5.32227 18.6782L4.92943 19.0711"/><path d="M19.0703 19.0708L18.6775 18.678"/><path d="M5.32227 5.32178L4.92943 4.92894"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 7L4 7"/><path d="M20 12L4 12"/><path d="M20 17L4 17"/></g></symbol><symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0068 5L5.00684 19"/><path d="M19 19L5 5"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 12H4M10 18L4 12L10 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20L12 4M6 10L12 4L18 10"/></symbol><symbol id="i-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></symbol><symbol id="i-devices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.00879 8C6.04466 5.52043 6.22859 4.11466 7.17167 3.17157C8.34324 2 10.2289 2 14.0001 2C17.7713 2 19.657 2 20.8285 3.17157C22.0001 4.34315 22.0001 6.22876 22.0001 10V14C22.0001 17.7712 22.0001 19.6569 20.8285 20.8284C19.657 22 17.7713 22 14.0001 22H12"/><path d="M5.5 22C4.09554 22 3.39331 22 2.88886 21.6629C2.67048 21.517 2.48298 21.3295 2.33706 21.1111C2 20.6067 2 19.9045 2 18.5V14.5C2 13.0955 2 12.3933 2.33706 11.8889C2.48298 11.6705 2.67048 11.483 2.88886 11.3371C3.39331 11 4.09554 11 5.5 11C6.90446 11 7.60669 11 8.11114 11.3371C8.32952 11.483 8.51702 11.6705 8.66294 11.8889C9 12.3933 9 13.0955 9 14.5V18.5C9 19.9045 9 20.6067 8.66294 21.1111C8.51702 21.3295 8.32952 21.517 8.11114 21.6629C7.60669 22 6.90446 22 5.5 22Z"/><path d="M17 19H12"/></g></symbol><symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 10.5V12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2H13.5"/><path d="M16.652 3.45506L17.3009 2.80624C18.3759 1.73125 20.1188 1.73125 21.1938 2.80624C22.2687 3.88124 22.2687 5.62415 21.1938 6.69914L20.5449 7.34795M16.652 3.45506C16.652 3.45506 16.7331 4.83379 17.9497 6.05032C19.1662 7.26685 20.5449 7.34795 20.5449 7.34795M16.652 3.45506L10.6872 9.41993C10.2832 9.82394 10.0812 10.0259 9.90743 10.2487C9.70249 10.5114 9.52679 10.7957 9.38344 11.0965C9.26191 11.3515 9.17157 11.6225 8.99089 12.1646L8.41242 13.9M8.41242 13.9L8.03811 15.0229C7.9492 15.2897 8.01862 15.5837 8.21744 15.7826C8.41626 15.9814 8.71035 16.0508 8.97709 15.9619L10.1 15.5876L11.8354 15.0091C12.3775 14.8284 12.6485 14.7381 12.9035 14.6166C13.2043 14.4732 13.4886 14.2975 13.7513 14.0926C13.9741 13.9188 14.1761 13.7168 14.5801 13.3128L20.5449 7.34795M10.1 15.5876L8.41242 13.9"/></g></symbol><symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M16.2127 10.8085L19.0212 9.68508C21.0071 8.89073 22 8.49355 22 8C22 7.50645 21.0071 7.10927 19.0212 6.31492L16.2127 5.19153C14.2268 4.39718 13.2339 4 12 4C10.7661 4 9.77318 4.39718 7.7873 5.19153L4.97883 6.31492C2.99294 7.10927 2 7.50645 2 8C2 8.49355 2.99294 8.89073 4.97883 9.68508L7.7873 10.8085C9.77318 11.6028 10.7661 12 12 12C13.2339 12 14.2268 11.6028 16.2127 10.8085Z"/><path d="M5.76613 10L4.97883 10.3149C2.99294 11.1093 2 11.5065 2 12C2 12.4935 2.99294 12.8907 4.97883 13.6851L7.7873 14.8085C9.77318 15.6028 10.7661 16 12 16C13.2339 16 14.2268 15.6028 16.2127 14.8085L19.0212 13.6851C21.0071 12.8907 22 12.4935 22 12C22 11.5065 21.0071 11.1093 19.0212 10.3149L18.2339 10"/><path d="M5.76613 14L4.97883 14.3149C2.99294 15.1093 2 15.5065 2 16C2 16.4935 2.99294 16.8907 4.97883 17.6851L7.7873 18.8085C9.77318 19.6028 10.7661 20 12 20C13.2339 20 14.2268 19.6028 16.2127 18.8085L19.0212 17.6851C21.0071 16.8907 22 16.4935 22 16C22 15.5065 21.0071 15.1093 19.0212 14.3149L18.2339 14"/></g></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.74956 11.7075C5.67492 11.8931 5.63759 12.0767 5.63759 12.2692C5.63759 13.0713 6.285 13.7168 7.5798 15.0077L8.95316 16.3769C10.248 17.6679 10.8954 18.3133 11.6999 18.3133C11.8776 18.3133 12.0477 18.2818 12.2188 18.2188C12.822 17.9966 13.4378 17.3826 14.4466 16.3769L20.2934 10.5476C21.1355 9.70811 21.5565 9.28836 21.7782 8.75458C22 8.2208 22 7.62718 22 6.43993V5.87277C22 4.04713 22 3.13431 21.4311 2.56715C20.8623 2 19.9467 2 18.1156 2H17.5467C16.3559 2 15.7605 2 15.2251 2.2211C14.6897 2.4422 14.2687 2.86195 13.4267 3.70146L7.57981 9.53078C6.59589 10.5117 5.9858 11.12 5.74956 11.7075ZM12.2188 18.2188L12.5 18.5L13.0229 18.9584C13.4463 19.3806 13.658 19.5917 13.8408 19.8249C14.0032 20.0321 14.1483 20.2521 14.2748 20.4828C14.4173 20.7425 14.5279 21.0199 14.749 21.5747C14.9291 22.0263 15.5272 22.1457 15.8746 21.7993L15.9586 21.7155C17.0789 20.5987 18.4237 19.2578 18.6939 18.6106C18.9321 18.0399 19.0114 17.4234 18.923 16.8287C18.8227 16.1545 18.4153 15.5253 17.6005 14.2668L17.1943 13.6395M5.74956 11.7075L5.57332 11.5312L4.61259 10.5734C4.56554 10.5265 4.54201 10.503 4.51839 10.4801C4.07636 10.0512 3.55641 9.7102 2.98636 9.47534C2.95589 9.46279 2.92498 9.45054 2.86314 9.42603L2.48449 9.276C1.97153 9.07274 1.83482 8.41238 2.22514 8.02324C3.34539 6.90638 4.69028 5.56554 5.33941 5.29621C5.91185 5.05869 6.53023 4.97966 7.12664 5.0678C7.80295 5.16775 8.43405 5.57394 9.69627 6.38632L10.3255 6.79129M8.26648 15.6923L10.3265 13.6385M17.1933 9.53078C16.4348 10.287 15.205 10.287 14.4466 9.53078C13.6881 8.77457 13.6881 7.54852 14.4466 6.79231C15.205 6.03611 16.4348 6.03611 17.1933 6.79231C17.9517 7.54852 17.9517 8.77457 17.1933 9.53078Z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"/><path d="M15 18H9"/></g></symbol><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M22 12C22 17.5228 17.5228 22 12 22C10.4003 22 8.88837 21.6244 7.54753 20.9565C7.19121 20.7791 6.78393 20.72 6.39939 20.8229L4.17335 21.4185C3.20701 21.677 2.32295 20.793 2.58151 19.8267L3.17712 17.6006C3.28001 17.2161 3.22094 16.8088 3.04346 16.4525C2.37562 15.1116 2 13.5997 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z"/></g></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol></svg>
 <div id="progress" aria-hidden="true"></div>
 
 <header>
@@ -725,7 +710,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
       <div class="hero-index">
         <a href="#/work"><span class="n">01</span><div class="t">معرض الأعمال <svg class="ic ic-sm arr" aria-hidden="true"><use href="#i-arrow"/></svg></div><p class="d">واجهات، هويات بصرية، وتصميم إبداعي</p></a>
         <a href="#/writings"><span class="n">02</span><div class="t">الكتابات <svg class="ic ic-sm arr" aria-hidden="true"><use href="#i-arrow"/></svg></div><p class="d">التصميم والتقنية والإعلام والشأن السوري</p></a>
-        <a href="#/projects"><span class="n">03</span><div class="t">المشاريع <svg class="ic ic-sm arr" aria-hidden="true"><use href="#i-arrow"/></svg></div><p class="d">مشاريع رقمية وأفكار قيد البناء</p></a>
+        <a href="#/projects"><span class="n">03</span><div class="t">المشاريع <svg class="ic ic-sm arr" aria-hidden="true"><use href="#i-arrow"/></svg></div><p class="d">أدوات وتجارب رقمية مستقلة</p></a>
         <a href="#/contact"><span class="n">04</span><div class="t">التواصل <svg class="ic ic-sm arr" aria-hidden="true"><use href="#i-arrow"/></svg></div><p class="d">روابط مهنية واجتماعية</p></a>
       </div>
     </div>
@@ -739,7 +724,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
         <div class="k"><span class="n">01</span><span class="mono">Portfolio</span></div>
         <h2>معرض الأعمال<i>.</i></h2>
       </div>
-      <p class="sub">قلب هذا الموقع. خانات مصممة بعناية بانتظار الأعمال الحقيقية — كل مشروع سيحصل على صفحته الخاصة بالصور والفكرة والتوجه التصميمي.</p>
+      <p class="sub">مختارات من مشاريع تصميم الواجهات UI/UX، الهويات البصرية، والمنتجات الرقمية، مع استعراض منهجية التفكير والتنفيذ خلف كل عمل</p>
     </div>
     <div class="bento" id="homeBento"></div>
     <p style="margin-top:2.2rem" class="rv"><a class="more-link" href="#/work">تصفح كل الأعمال <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
@@ -808,7 +793,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   <div class="page-head"><div class="wrap">
     <p class="crumb"><a href="#/">الرئيسية</a><span>/</span><span>معرض الأعمال</span></p>
     <h1>معرض الأعمال<i style="font-style:normal;color:var(--accent)">.</i></h1>
-    <p class="lead">واجهات تطبيقات ومواقع، مشاريع UI/UX، هويات بصرية وشعارات، وأعمال جرافيك. الخانات التالية جاهزة لاستقبال الأعمال الحقيقية — افتح أي خانة لترى بنية صفحة المشروع الكاملة.</p>
+    <p class="lead">واجهات تطبيقات ومواقع، مشاريع UI/UX، هويات بصرية وشعارات، وأعمال جرافيك — مع استعراض منهجية التفكير والتنفيذ خلف كل عمل.</p>
   </div></div>
   <section class="blk" style="padding-top:3.4rem"><div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="تصفية الأعمال"></div>
@@ -821,26 +806,25 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   <div class="page-head"><div class="wrap">
     <p class="crumb"><a href="#/">الرئيسية</a><span>/</span><a href="#/work">معرض الأعمال</a><span>/</span><span id="dCrumb">مشروع</span></p>
     <p class="mono accent" id="dCat" style="margin-top:1.7rem"></p>
-    <h1 id="dTitle"></h1>
-    <p style="margin-top:1.1rem"><span class="edit-tag">خانة مشروع — تُستبدل بالعمل الحقيقي</span></p>
-    <div class="detail-visual" id="dVisual"><span class="edit-tag">الصورة الرئيسية للمشروع تُضاف هنا</span></div>
+    <h1 id="dTitle">تصميم واجهات</h1>
+    <p class="lead">دراسة حالة في تصميم تجربة الاستخدام والهوية البصرية</p>
+    <div class="detail-visual" id="dVisual"></div>
     <div class="meta-grid">
-      <div class="meta-cell"><div class="k">السنة</div><div class="v">قابلة للتعديل</div></div>
-      <div class="meta-cell"><div class="k">الدور</div><div class="v">قابل للتعديل</div></div>
-      <div class="meta-cell"><div class="k">الأدوات</div><div class="v">قابلة للتعديل</div></div>
-      <div class="meta-cell"><div class="k">الرابط</div><div class="v">يُضاف لاحقاً</div></div>
+      <div class="meta-cell"><div class="k">السنة</div><div class="v">2026</div></div>
+      <div class="meta-cell"><div class="k">الدور</div><div class="v">تصميم UI/UX وهوية بصرية</div></div>
+      <div class="meta-cell"><div class="k">الأدوات</div><div class="v">Figma</div></div>
     </div>
     <div class="detail-cols">
-      <div><h3><span class="n">01</span>الفكرة</h3><p>هنا تُكتب فكرة المشروع: المشكلة التي يعالجها، والجمهور الذي صُمم له، والقيمة التي يقدمها. نص قابل للتعديل بالكامل عند إضافة العمل الحقيقي.</p></div>
-      <div><h3><span class="n">02</span>التوجه التصميمي</h3><p>هنا يُشرح التوجه البصري: الألوان والخطوط والشبكة والحركة، ولماذا اختيرت. نص قابل للتعديل بالكامل عند إضافة العمل الحقيقي.</p></div>
-      <div><h3><span class="n">03</span>النتيجة</h3><p>هنا تُذكر النتيجة والأثر: ما الذي تغيّر بعد الإطلاق، وما الذي تعلمته من التجربة. نص قابل للتعديل بالكامل عند إضافة العمل الحقيقي.</p></div>
+      <div><h3><span class="n">01</span>الفكرة</h3><p>أبدأ من المشكلة الواقعية التي يواجهها المستخدم في التجربة الحالية: أين يتعثّر، وما الذي يبطئ وصوله إلى هدفه. من هنا يتحدد هدف إعادة التصميم أو البناء، والجمهور الذي صُمّم له، والقيمة التي يقدّمها الحل.</p></div>
+      <div><h3><span class="n">02</span>التوجه التصميمي</h3><p>تقوم القرارات البصرية على شبكة سويسرية صارمة تنظّم المحتوى وتمنح كل عنصر موضعه الواضح، وتباين لوني محسوب يوجّه العين إلى الأهم أولاً، وتوظيف خط Alan Sans بأوزانه المختلفة — الثقيل للعناوين والمتوسط للنصوص — ليجمع بين الحضور البصري وسهولة القراءة.</p></div>
+      <div><h3><span class="n">03</span>النتيجة</h3><p>الهدف أن يصل المستخدم إلى المعلومة بسهولة وأن ينجز مهمته بسرعة داخل الواجهة، ضمن تجربة متماسكة من أول شاشة إلى آخر خطوة.</p></div>
     </div>
     <div class="gallery">
-      <div class="gslot tall"><div class="inner"><svg class="ic ic-xl" aria-hidden="true"><use href="#i-gallery-add"/></svg><p>صورة من المشروع<br><span class="edit-tag" style="margin-top:.6rem">قابلة للإضافة</span></p></div></div>
-      <div class="gslot"><div class="inner"><svg class="ic ic-xl" aria-hidden="true"><use href="#i-gallery-add"/></svg><p>صورة من المشروع<br><span class="edit-tag" style="margin-top:.6rem">قابلة للإضافة</span></p></div></div>
+      <div class="gslot tall"><div class="inner"><svg class="ic ic-xl" aria-hidden="true"><use href="#i-devices"/></svg><p>لقطات من الواجهة</p></div></div>
+      <div class="gslot"><div class="inner"><svg class="ic ic-xl" aria-hidden="true"><use href="#i-layers"/></svg><p>تفاصيل الواجهة والمكوّنات</p></div></div>
     </div>
     <a class="next-proj" id="nextProj" href="#/work">
-      <span><span class="k">الخانة التالية</span><span class="t" id="nextTitle" style="display:block"></span></span>
+      <span><span class="k">المشروع التالي</span><span class="t" id="nextTitle" style="display:block"></span></span>
       <span class="open"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
   </div></div>
@@ -860,8 +844,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
         <div class="about-copy">
           <p>أهتم بالتصميم العملي والبسيط، وأحرص على أن تجمع أعمالي بين جمال الشكل وسهولة الاستخدام.</p>
           <p>أعمل في تصميم واجهات المستخدم والتصميم الجرافيكي، ولدي خبرة في مواقع الويب ومعرفة واسعة بنظام أندرويد. كما أتابع التقنية والإعلام والشأن السوري، وأكتب حولها.</p>
-          <p><span class="edit-tag">مساحة قابلة للتعديل</span></p>
-          <p>هنا تُضاف نبذة موسعة عن المسيرة والخبرة عند توفرها — دون أي سيرة مختلقة.</p>
+          <p>أجمع بين التصميم والتقنية والإعلام والكتابة، وأهتم ببناء منتجات رقمية عربية واضحة ومفيدة، تليق بمستخدميها وتحترم وقتهم.</p>
         </div>
         <div class="interests">
           <span>التقنية</span><span>المنتجات الرقمية</span><span>الإعلام</span><span>الكتابة</span><span>الشأن السوري</span>
@@ -890,7 +873,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   <div class="page-head"><div class="wrap">
     <p class="crumb"><a href="#/">الرئيسية</a><span>/</span><span>الكتابات</span></p>
     <h1>الكتابات<i style="font-style:normal;color:var(--accent)">.</i></h1>
-    <p class="lead">مقالات وملاحظات وآراء حول التصميم والتقنية والإعلام والشأن السوري. الخانات التالية بانتظار النصوص الحقيقية.</p>
+    <p class="lead">مقالات وملاحظات نقدية حول تصميم المنتجات الرقمية، التحولات التقنية، الإعلام، والشأن السوري.</p>
   </div></div>
   <section class="blk" style="padding-top:3.4rem"><div class="wrap"><div id="writingsList"></div></div></section>
 </div>
@@ -900,7 +883,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   <div class="page-head"><div class="wrap">
     <p class="crumb"><a href="#/">الرئيسية</a><span>/</span><span>المشاريع</span></p>
     <h1>المشاريع<i style="font-style:normal;color:var(--accent)">.</i></h1>
-    <p class="lead">مشاريع رقمية وأفكار أعمل عليها — بمراحل تطويرها وروابطها عند جاهزيتها. الخانات التالية قابلة للتعديل بالكامل.</p>
+    <p class="lead">أدوات وتجارب رقمية مستقلة قيد التطوير، تجمع بين التصميم الوظيفي والتقنية.</p>
   </div></div>
   <section class="blk" style="padding-top:3.4rem"><div class="wrap"><div class="pgrid" id="projectsGrid"></div></div></section>
 </div>
@@ -910,7 +893,7 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
   <div class="page-head"><div class="wrap contact-wrap">
     <p class="crumb"><a href="#/">الرئيسية</a><span>/</span><span>التواصل</span></p>
     <h1 class="contact-hero" style="margin-top:1.5rem">لنبنِ شيئاً <b>يستحق</b> أن يُرى.</h1>
-    <p class="lead">للمشاريع والتعاون والأفكار — الروابط التالية خانات جاهزة تُستبدل بالحسابات الحقيقية.</p>
+    <p class="lead">هل لديك مشروع رقمي، فكرة تحتاج إلى تصميم، أو مساحة للنقاش؟ يسعدني تواصلك عبر البريد الإلكتروني أو المنصات المهنية أدناه.</p>
     <div class="linkrows" id="linkRows"></div>
   </div></div>
 </div>
@@ -937,15 +920,15 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
 <script>
 document.documentElement.classList.add('js');
 /* ================================================================
-   محتوى قابل للتعديل — عدّل البيانات هنا عند إضافة الأعمال الحقيقية
+   بيانات المحتوى — الأعمال والتخصصات والكتابات والمشاريع والروابط
    ================================================================ */
 var WORKS=[
- {id:'w1',cat:'uiux',catAr:'UI/UX Design',title:'عنوان مشروع واجهات — قابل للتعديل',size:'s-wide',art:'phone'},
- {id:'w2',cat:'identity',catAr:'Visual Identity',title:'عنوان هوية بصرية — قابل للتعديل',size:'s-tall',art:'mark'},
- {id:'w3',cat:'uiux',catAr:'Web Design',title:'عنوان تصميم موقع — قابل للتعديل',size:'s-half',art:'browser'},
- {id:'w4',cat:'graphic',catAr:'Graphic Design',title:'عنوان عمل جرافيك — قابل للتعديل',size:'s-half2',art:'poster'},
- {id:'w5',cat:'identity',catAr:'Logo Design',title:'عنوان شعار — قابل للتعديل',size:'s-third',art:'circles'},
- {id:'w6',cat:'graphic',catAr:'Creative Design',title:'عنوان تصميم إبداعي — قابل للتعديل',size:'s-twothird',art:'type'}
+ {id:'w1',cat:'uiux',catAr:'UI/UX Design',title:'تصميم واجهات',size:'s-wide',art:'phone'},
+ {id:'w2',cat:'identity',catAr:'Visual Identity',title:'هوية بصرية',size:'s-tall',art:'mark'},
+ {id:'w3',cat:'uiux',catAr:'Web Design',title:'تصميم موقع',size:'s-half',art:'browser'},
+ {id:'w4',cat:'graphic',catAr:'Graphic Design',title:'تصميم جرافيك',size:'s-half2',art:'poster'},
+ {id:'w5',cat:'identity',catAr:'Logo Design',title:'تصميم شعار',size:'s-third',art:'circles'},
+ {id:'w6',cat:'graphic',catAr:'Creative Design',title:'تصميم إبداعي',size:'s-twothird',art:'type'}
 ];
 var CAT_COLOR={uiux:'var(--accent)',identity:'var(--amber)',graphic:'var(--rose)'};
 var CATS=[['all','الكل'],['uiux','UI/UX'],['identity','هوية بصرية'],['graphic','جرافيك']];
@@ -956,29 +939,32 @@ var SPECS=[
  ['مشاريع ومنتجات رقمية','Digital Projects','بناء منتجات رقمية من الفكرة الأولى إلى الإطلاق.','i-rocket']
 ];
 var WRITINGS=[
- {cat:'التصميم',color:'var(--accent)',title:'عنوان مقال عن التصميم — قابل للتعديل'},
- {cat:'التقنية',color:'var(--mint)',title:'عنوان مقال عن التقنية — قابل للتعديل'},
- {cat:'الإعلام',color:'var(--amber)',title:'عنوان مقال عن الإعلام — قابل للتعديل'},
- {cat:'الشأن السوري',color:'var(--rose)',title:'عنوان مقال عن الشأن السوري — قابل للتعديل'}
+ {cat:'التصميم',color:'var(--accent)',title:'ملاحظات حول تصميم المنتجات الرقمية'},
+ {cat:'التقنية',color:'var(--mint)',title:'قراءات في التحولات التقنية'},
+ {cat:'الإعلام',color:'var(--amber)',title:'ملاحظات نقدية حول الإعلام الرقمي'},
+ {cat:'الشأن السوري',color:'var(--rose)',title:'كتابات حول الشأن السوري'}
 ];
 var PROJECTS=[
- {stage:'قيد التطوير',title:'اسم مشروع رقمي — قابل للتعديل',desc:'وصف قصير للمشروع وفكرته والمرحلة التي وصل إليها. يُستبدل بالنص الحقيقي عند الإضافة.',pct:45,size:'p7'},
- {stage:'فكرة',title:'فكرة مشروع — قابلة للتعديل',desc:'ملخص الفكرة وما الذي ستبنيه. يُستبدل بالنص الحقيقي عند الإضافة.',pct:15,size:'p5'},
- {stage:'قيد التطوير',title:'اسم مشروع رقمي — قابل للتعديل',desc:'وصف قصير للمشروع وفكرته والمرحلة التي وصل إليها. يُستبدل بالنص الحقيقي عند الإضافة.',pct:70,size:'p6'},
- {stage:'منشور',title:'اسم مشروع منشور — قابل للتعديل',desc:'وصف قصير للمشروع مع رابطه عند توفره. يُستبدل بالنص الحقيقي عند الإضافة.',pct:100,size:'p6'}
+ {stage:'قيد التطوير',title:'أدوات رقمية مستقلة',desc:'أدوات عملية تجمع بين التصميم الوظيفي والتقنية، وتخدم مهام يومية بواجهات واضحة وبسيطة.',pct:45,size:'p7'},
+ {stage:'فكرة',title:'تجارب واجهات تفاعلية',desc:'تجارب تستكشف كيف تتحرك الواجهة وتستجيب للمستخدم، من النموذج الأول إلى التجربة الكاملة.',pct:15,size:'p5'},
+ {stage:'قيد التطوير',title:'منتجات رقمية عربية',desc:'منتجات مصممة للمستخدم العربي من الأساس: لغة واضحة، واتجاه مدروس، وتجربة تحترم التفاصيل.',pct:70,size:'p6'},
+ {stage:'قيد التطوير',title:'هويات ومنصات رقمية',desc:'أنظمة هوية ومنصات رقمية متماسكة، تجمع بين الحضور البصري وسهولة الاستخدام.',pct:100,size:'p6'}
 ];
+/* روابط التواصل: href فارغ = صف ظاهر دون رابط حتى يصل رابطه الحقيقي */
 var LINKS=[
- ['البريد الإلكتروني','your@email.com','i-letter'],['Behance','behance.net/…','i-behance'],['LinkedIn','linkedin.com/in/…','i-linkedin'],
- ['Instagram','instagram.com/…','i-instagram'],['X','x.com/…','i-x'],['Dribbble','dribbble.com/…','i-dribbble']
+ ['البريد الإلكتروني','ward37e@gmail.com','i-letter','mailto:ward37e@gmail.com'],
+ ['Facebook','','i-facebook',''],
+ ['X','x.com/ward_337','i-x','https://x.com/ward_337'],
+ ['Instagram','','i-instagram','']
 ];
 
-/* ---- abstract slot artwork (clearly a placeholder composition) ---- */
-function art(kind,color){
+/* ---- abstract artwork compositions ---- */
+function art(kind,color,labelText){
   var a=color||'var(--accent)',l='var(--line2)',f='var(--panel)';
   var common='<rect width="800" height="600" fill="'+f+'"/>';
   var grid='';for(var i=1;i<6;i++){grid+='<line x1="'+(i*800/6)+'" y1="0" x2="'+(i*800/6)+'" y2="600" stroke="'+l+'" stroke-width="1" opacity=".45"/>';}
   for(var j=1;j<4;j++){grid+='<line x1="0" y1="'+(j*150)+'" x2="800" y2="'+(j*150)+'" stroke="'+l+'" stroke-width="1" opacity=".28"/>';}
-  var label='<text x="36" y="52" font-family="Alan Sans" font-size="17" letter-spacing="4" fill="var(--ink3)">EDITABLE SLOT</text>'
+  var label='<text x="36" y="52" font-family="Alan Sans" font-size="17" letter-spacing="4" fill="var(--ink3)">'+(labelText||'')+'</text>'
     +'<circle cx="752" cy="46" r="8" fill="'+a+'"/>';
   var body='';
   if(kind==='phone')body='<rect x="300" y="58" width="200" height="500" rx="38" fill="var(--bg)" stroke="'+l+'" stroke-width="2"/>'
@@ -1036,7 +1022,7 @@ document.getElementById('homeBento').innerHTML=WORKS.map(function(w,i){
   return '<a class="slot '+w.size+' rv" href="#/work/'+w.id+'" style="--cat:'+CAT_COLOR[w.cat]+';transition-delay:'+(i%3*0.08)+'s">'
    +'<div class="art">'+art(w.art,CAT_COLOR[w.cat])+'</div><span class="corner c1"></span><span class="corner c2"></span>'
    +'<div class="cap"><span class="cat">'+w.catAr+'</span>'
-   +'<h3>'+esc(w.title)+'</h3><div class="row"><span class="edit-tag">خانة قابلة للتعديل</span><span class="open">'+icon('i-arrow')+'</span></div></div></a>';
+   +'<h3>'+esc(w.title)+'</h3><div class="row"><span aria-hidden="true"></span><span class="open">'+icon('i-arrow')+'</span></div></div></a>';
 }).join('');
 
 document.getElementById('filters').innerHTML=CATS.map(function(c,i){
@@ -1045,7 +1031,7 @@ document.getElementById('filters').innerHTML=CATS.map(function(c,i){
 document.getElementById('workList').innerHTML=WORKS.map(function(w,i){
   return '<a class="wrow" data-cat="'+w.cat+'" href="#/work/'+w.id+'" style="--cat:'+CAT_COLOR[w.cat]+'"><span class="idx">0'+(i+1)+'</span>'
    +'<span><span class="cat">'+w.catAr+'</span><h3>'+esc(w.title)+'</h3>'
-   +'<span class="edit-tag" style="margin-top:.7rem">قابلة للتعديل</span></span>'
+   +'</span>'
    +'<span class="thumb">'+art(w.art,CAT_COLOR[w.cat])+'</span></a>';
 }).join('');
 document.getElementById('filters').addEventListener('click',function(e){
@@ -1067,8 +1053,8 @@ function writingRows(list,featured){return list.map(function(w,i){
   var feat=featured&&i===0;
   return '<div class="arow'+(feat?' feat':'')+'" style="--cat:'+w.color+'"><span class="idx">0'+(i+1)+'</span>'
    +'<span><span class="cat">'+w.cat+'</span><h3>'+esc(w.title)+'</h3>'
-   +(feat?'<p class="excerpt">نص تعريفي قصير يقدّم فكرة المقال ويشد القارئ — قابل للتعديل عند نشر النص الحقيقي.</p>':'')
-   +'</span><span class="meta">التاريخ قابل للتعديل<br><span class="edit-tag">خانة مقال</span></span></div>';
+   +(feat?'<p class="excerpt">قراءة في كيفية تحويل الفكرة إلى تجربة واضحة: من فهم المستخدم إلى أدق تفاصيل الواجهة.</p>':'')
+   +'</span><span class="meta"></span></div>';
 }).join('');}
 document.getElementById('homeWritings').innerHTML=writingRows(WRITINGS.slice(0,3),true);
 document.getElementById('writingsList').innerHTML=writingRows(WRITINGS,true);
@@ -1087,7 +1073,7 @@ function road(pct){
 function projectCards(list){return list.map(function(p,i){
   return '<article class="pcard '+p.size+' rv" style="transition-delay:'+(i%2*0.08)+'s">'
    +'<span class="pct-big">'+p.pct+'%</span>'
-   +'<div class="top"><span class="stage">'+p.stage+'</span><span class="edit-tag">قابل للتعديل</span></div>'
+   +'<div class="top"><span class="stage">'+p.stage+'</span></div>'
    +'<h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+road(p.pct)
    +'<div class="foot"><span>فكرة</span><span>تطوير</span><span>إطلاق</span></div></article>';
 }).join('');}
@@ -1095,8 +1081,11 @@ document.getElementById('homeProjects').innerHTML=projectCards(PROJECTS.slice(0,
 document.getElementById('projectsGrid').innerHTML=projectCards(PROJECTS);
 
 document.getElementById('linkRows').innerHTML=LINKS.map(function(l){
-  return '<div class="lrow"><span class="glyph">'+icon(l[2],l[2]==='i-letter'?'':'ic-brand')+'</span><span class="plat">'+l[0]+'</span><span class="handle">'+l[1]+'</span>'
-   +'<span class="edit-tag">رابط قابل للتعديل</span><span class="go">'+icon('i-arrow')+'</span></div>';
+  var inner='<span class="glyph">'+icon(l[2],l[2]==='i-letter'?'':'ic-brand')+'</span><span class="plat">'+l[0]+'</span>'
+   +(l[1]?'<span class="handle">'+l[1]+'</span>':'');
+  if(l[3])return '<a class="lrow" href="'+l[3]+'"'+(l[3].indexOf('http')===0?' target="_blank" rel="noopener"':'')+'>'+inner
+   +'<span class="go">'+icon('i-arrow')+'</span></a>';
+  return '<div class="lrow lrow-static">'+inner+'</div>';
 }).join('');
 
 var mqItems=['UI/UX Design','Graphic Design','Visual Identity','Digital Projects','Creative Thinking'];
@@ -1117,7 +1106,7 @@ function route(){
     document.getElementById('dCat').style.color=CAT_COLOR[w.cat];
     document.getElementById('dTitle').textContent=w.title;
     var dv=document.getElementById('dVisual');
-    dv.innerHTML=art(w.art,CAT_COLOR[w.cat])+'<span class="edit-tag">الصورة الرئيسية للمشروع تُضاف هنا</span>';
+    dv.innerHTML=art(w.art,CAT_COLOR[w.cat],'CASE STUDY');
     document.getElementById('nextTitle').textContent=nx.title;
     document.getElementById('nextProj').href='#/work/'+nx.id;
     view='detail';
